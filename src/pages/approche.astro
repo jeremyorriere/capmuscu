@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { exercises } from '../lib/data';
+
+const principles = [
+  { title: 'Des objectifs réalistes', body: "Une progression naturelle se compte en mois et en années. Un débutant motivé peut voir des changements en quelques semaines, mais personne ne se transforme en 30 jours. Nous préférons vous le dire franchement plutôt que vous promettre un résultat miracle." },
+  { title: 'Une musculation sans raccourci', body: "CapMuscu s'adresse aux personnes qui s'entraînent sans produits dopants. Nous ne vantons ni cures, ni produits miracles, ni méthodes extrêmes." },
+  { title: 'Simple avant tout', body: "Quelques exercices de base, bien exécutés, réalisés régulièrement et progressivement plus lourds ou plus nombreux : c'est ce qui fonctionne pour la plupart des gens. Le reste est du détail." },
+  { title: 'Gratuit et sans pollution visuelle', body: "Pas de compte obligatoire, pas de publicité intrusive, pas de fenêtre à fermer pour lire une fiche. Le site se lit confortablement d'une seule main sur téléphone, entre deux séries." },
+  { title: 'Respect de votre corps', body: "Chaque fiche propose des alternatives, des conseils de sécurité et, pour les mouvements clés, des adaptations selon votre morphologie. Si un mouvement fait mal, on le remplace." },
+  { title: 'Vos données vous appartiennent', body: "Votre historique reste sur votre appareil. Les statistiques du site ne démarrent qu'après votre accord et ne contiennent aucune donnée de santé." },
+];
+---
+<Layout
+  title="Notre approche : musculation naturelle, simple et réaliste | CapMuscu"
+  description="Les principes de CapMuscu : objectifs réalistes, musculation naturelle, outils gratuits sans compte, fiches claires et respect de votre corps."
+>
+  <Breadcrumb items={[{ name: 'Notre approche' }]} />
+  <h1>Notre approche</h1>
+  <p class="mt-3 max-w-3xl text-muted">CapMuscu est un site gratuit de musculation, avec {exercises.length} exercices, des outils et des guides. Voici nos principes, pour que vous sachiez à quoi vous attendre.</p>
+
+  <ul class="mt-6 grid gap-4 md:grid-cols-2 list-none p-0">
+    {principles.map((p) => (
+      <li class="card">
+        <h2 class="m-0 text-xl">{p.title}</h2>
+        <p class="mt-2 mb-0">{p.body}</p>
+      </li>
+    ))}
+  </ul>
+
+  <section class="card mt-8" aria-labelledby="limites">
+    <h2 id="limites" class="text-xl">Ce que CapMuscu ne remplace pas</h2>
+    <p class="mt-2 mb-0">Les contenus sont informatifs et ne remplacent pas l'avis d'un médecin, d'un kinésithérapeute ou d'un coach diplômé. En cas de douleur, de blessure, de pathologie ou de grossesse, demandez un avis professionnel avant de vous entraîner.</p>
+  </section>
+
+  <section class="card mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 class="m-0 text-xl">Par où commencer ?</h2>
+      <p class="mt-1 mb-0 text-muted">Un plan simple pour débuter, ou un guide pour continuer à progresser.</p>
+    </div>
+    <div class="flex flex-wrap gap-2 shrink-0">
+      <a class="btn btn-primary" href="/debutant/">Je débute</a>
+      <a class="btn" href="/progresser/">Progresser</a>
+    </div>
+  </section>
+</Layout>

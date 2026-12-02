@@ -6,6 +6,7 @@ import ExerciseMotion from '../../components/ExerciseMotion.astro';
 import ExerciseFavorite from '../../components/ExerciseFavorite.astro';
 import BodyMap from '../../components/BodyMap.astro';
 import { muscleHue, levelHue, tintStyle } from '../../lib/ui';
+import { morphologyGuide } from '../../lib/morphology';
 import { exercises, getCombos, muscleByName, exerciseById, zones } from '../../lib/data';
 import type { Combo } from '../../lib/data';
 import type { Exercise } from '../../lib/types';
@@ -25,6 +26,7 @@ let jsonLd: object[] = [];
 
 const e = exercise;
 const muscle = e ? muscleByName(e.primaryMuscle) : null;
+const morphology = e ? morphologyGuide(e.name) : undefined;
 const alternatives = e ? e.alternatives.map((id) => exerciseById(id)).filter((x): x is Exercise => Boolean(x)) : [];
 const zone = muscle ? zones.find((z) => z.muscles.includes(muscle.slug)) : null;
 const titleQualifiers: Record<string, string> = {
@@ -158,6 +160,21 @@ const otherEquip = combo ? getCombos().filter((c) => c.muscle.slug === combo.mus
             <ul class="mt-3 space-y-2 pl-5 list-disc">{e.commonMistakes.map((t) => <li>{t}</li>)}</ul>
           </section>
         </div>
+
+        {morphology && (
+          <section class="card mt-8" aria-labelledby="morphologie">
+            <h2 id="morphologie" class="text-xl">Adapter l'exercice à votre morphologie</h2>
+            <p class="mt-1 text-sm text-muted">Il n'existe pas une seule exécution parfaite : la longueur des membres change la position idéale. Testez ces ajustements avec une charge légère.</p>
+            <dl class="mt-3 space-y-3 m-0">
+              {morphology.tips.map((tip) => (
+                <div>
+                  <dt class="font-bold">{tip.trait}</dt>
+                  <dd class="m-0 text-muted">{tip.advice}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         <section class="mt-8" aria-labelledby="alternatives">
           <h2 id="alternatives">Machine prise ? Alternatives pour les {e.primaryMuscle.toLowerCase()}</h2>

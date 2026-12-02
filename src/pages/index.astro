@@ -86,6 +86,11 @@ const ld = [
   </section>
 
   <nav class="home-paths mt-6" aria-label="Explorer CapMuscu">
+    <a href="/debutant/" class="card home-path-card">
+      <span class="home-path-icon"><Fragment set:html={icon('sparkles', 24)} /></span>
+      <span><strong>Je débute</strong><small>Un plan Full Body simple, 3 séances par semaine.</small></span>
+      <Fragment set:html={icon('arrowRight', 20)} />
+    </a>
     <a href="/exercices/" class="card home-path-card">
       <span class="home-path-icon"><Fragment set:html={icon('dumbbell', 24)} /></span>
       <span><strong>Explorer les exercices</strong><small>{exercises.length} fiches détaillées, classées par muscle et matériel.</small></span>

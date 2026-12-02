@@ -529,3 +529,4 @@ h1, h2, h3 { letter-spacing: -0.015em; word-spacing: 0.04em; }
 .zones-section .zone-tile-wide { border-color: transparent; }
 @media (min-width: 640px) { .zones-section .zone-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .hero-stats li { flex: 1 1 auto; text-align: center; } }
+@media (min-width: 640px) { .home-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

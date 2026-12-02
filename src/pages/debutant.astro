@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { exercises } from '../lib/data';
+import { BEGINNER_TRACKS } from '../data/beginner-program';
+
+const bySlug = new Map(exercises.map((e) => [e.slug, e]));
+---
+<Layout
+  title="Débutant en musculation : par où commencer ? Programme Full Body 3 fois par semaine"
+  description="Un programme Full Body simple pour débuter la musculation, à la salle ou à la maison : 3 séances par semaine, exercices expliqués, progression réaliste et gratuite."
+>
+  <Breadcrumb items={[{ name: 'Débuter la musculation' }]} />
+  <h1>Débuter la musculation : le plan simple</h1>
+  <p class="mt-3 max-w-3xl text-muted">Pas besoin de jargon ni de dix programmes. Trois séances par semaine, deux séances types qui alternent, des exercices de base et une règle de progression. C'est suffisant pour progresser pendant plusieurs mois.</p>
+
+  <section class="card mt-6" aria-labelledby="rythme">
+    <h2 id="rythme" class="text-xl">Le rythme</h2>
+    <ul class="mt-2 mb-0 space-y-1">
+      <li><strong>3 séances par semaine</strong>, jamais deux jours de suite : par exemple lundi, mercredi, vendredi.</li>
+      <li><strong>Semaine 1 : A, B, A. Semaine 2 : B, A, B.</strong> Et ainsi de suite.</li>
+      <li><strong>Durée</strong> : 45 à 60 minutes, échauffement compris.</li>
+      <li><strong>Repos entre séries</strong> : environ 90 secondes, un peu plus sur les gros mouvements.</li>
+    </ul>
+  </section>
+
+  {BEGINNER_TRACKS.map((track) => (
+    <section class="mt-8" aria-labelledby={`track-${track.id}`}>
+      <h2 id={`track-${track.id}`}>{track.label}</h2>
+      <div class="grid gap-4 md:grid-cols-2 mt-3">
+        {track.workouts.map((workout) => (
+          <article class="card">
+            <h3 class="m-0 text-lg">Séance {workout.id}</h3>
+            <p class="mt-1 text-sm text-muted">{workout.focus}</p>
+            <ol class="mt-3 mb-0 space-y-2 pl-5">
+              {workout.exercises.map((item) => {
+                const exercise = bySlug.get(item.slug)!;
+                return (
+                  <li>
+                    <a class="link font-bold" href={`/exercices/${exercise.slug}/`}>{exercise.name}</a>
+                    <span class="block text-sm text-muted">{item.sets} séries × {item.reps}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="card mt-8" aria-labelledby="progression">
+    <h2 id="progression" class="text-xl">Comment progresser, séance après séance</h2>
+    <ol class="mt-2 mb-0 space-y-2 pl-5">
+      <li>Choisissez une charge avec laquelle vous pouvez faire la fourchette basse de répétitions en gardant <strong>2 répétitions en réserve</strong> : vous ne devez pas aller à l'échec.</li>
+      <li>Chaque séance, essayez d'ajouter <strong>1 répétition</strong> sur chaque série.</li>
+      <li>Quand toutes les séries atteignent le haut de la fourchette, <strong>augmentez un peu la charge</strong> (la plus petite possible) et repartez du bas.</li>
+      <li>Notez vos charges : c'est ce qui rend la progression visible. Votre séance se suit dans <a class="link" href="/seance/">le générateur</a> et votre <a class="link" href="/historique/">historique</a>.</li>
+      <li>Si vous stagnez ou êtes très fatigué après 6 à 8 semaines, prenez une semaine plus légère avec environ la moitié des séries.</li>
+    </ol>
+    <p class="mt-3 mb-0">Pour aller plus loin sur la charge, le repos et la récupération, lisez le guide <a class="link" href="/progresser/">Progresser séance après séance</a>.</p>
+  </section>
+
+  <section class="card mt-8" aria-labelledby="realisme">
+    <h2 id="realisme" class="text-xl">Des attentes réalistes</h2>
+    <p class="mt-2 mb-0">Prendre du muscle en naturel prend des mois, puis des années : on ne se transforme pas en 30 jours. La régularité compte plus que le programme parfait. Un mouvement qui provoque une douleur se remplace (chaque fiche propose des alternatives) et, en cas de douleur persistante, mieux vaut consulter un professionnel de santé.</p>
+  </section>
+
+  <section class="card mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 class="m-0 text-xl">Prêt à commencer ?</h2>
+      <p class="mt-1 mb-0 text-muted">Planifiez vos jours sur 4 ou 8 semaines, ou générez une séance adaptée à votre matériel.</p>
+    </div>
+    <div class="flex flex-wrap gap-2 shrink-0">
+      <a class="btn btn-primary" href="/programmes/">Planifier mes séances</a>
+      <a class="btn" href="/seance/">Créer une séance</a>
+    </div>
+  </section>
+</Layout>

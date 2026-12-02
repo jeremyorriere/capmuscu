@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { zones } from '../lib/data';
+import { JOINTS } from '../lib/joints';
 
 const goals = [
   { v: 'sante', l: 'Tonification & Santé' },
@@ -25,7 +26,7 @@ const durations = [
 >
   <Breadcrumb items={[{ name: 'Créer ma séance' }]} />
   <h1>Créer ma séance</h1>
-  <p class="mt-3 max-w-3xl text-muted">Répondez à ces quatre questions pour obtenir une proposition. Vous pourrez remplacer un exercice ou ajuster la séance ensuite. Aucun compte n'est nécessaire.</p>
+  <p class="mt-3 max-w-3xl text-muted">Répondez à ces questions pour obtenir une proposition. Vous pourrez remplacer un exercice ou ajuster la séance ensuite. Aucun compte n'est nécessaire.</p>
 
   <form id="form" class="mt-6 space-y-6" novalidate>
     <fieldset class="card">
@@ -53,7 +54,15 @@ const durations = [
     </fieldset>
 
     <fieldset class="card">
-      <legend class="text-xl font-extrabold px-2">4. Combien de temps avez-vous ?</legend>
+      <legend class="text-xl font-extrabold px-2">4. Une articulation fragile ? <span class="text-muted text-base font-bold">(facultatif)</span></legend>
+      <div class="grid gap-3 grid-cols-2 sm:grid-cols-5 mt-2">
+        {JOINTS.map((j) => <label class="choice"><input type="checkbox" name="joint" value={j.v} /><span>{j.l}</span></label>)}
+      </div>
+      <p class="mt-3 mb-0 text-sm text-muted">Nous écartons les mouvements qui sollicitent fortement les zones cochées, ainsi que les exercices avancés. Ce filtre ne remplace pas l'avis d'un médecin ou d'un kinésithérapeute.</p>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend class="text-xl font-extrabold px-2">5. Combien de temps avez-vous ?</legend>
       <div class="grid gap-3 grid-cols-3 mt-2">
         {durations.map((g) => <label class="choice"><input type="radio" name="duration" value={g.v} checked={g.v === '45'} /><span>{g.l}</span></label>)}
       </div>
@@ -109,6 +118,7 @@ const durations = [
     import musclesJson from '../data/muscles.json';
     import type { Duration, EquipmentMode, Exercise, Goal, Zone } from '../lib/types';
     import { canonicalEquipmentMode, createRng, generateSession, replaceExercise, sessionToText, targetMuscles } from '../lib/session';
+    import { JOINTS, parseJoints } from '../lib/joints';
     import type { SessionItem, SessionParams } from '../lib/session';
     import { restartTemplate } from '../lib/session-templates';
     import { motionHtml } from '../lib/motion';
@@ -156,6 +166,7 @@ const durations = [
         zones: allBox.checked ? [] : zoneBoxes.filter((b) => b.checked).map((b) => b.value),
         equipment: canonicalEquipmentMode(checked('equipment', 'salle') as EquipmentMode),
         duration: Number(checked('duration', '45')) as Duration,
+        joints: parseJoints([...form.querySelectorAll<HTMLInputElement>('input[name="joint"]:checked')].map((b) => b.value).join(',')),
       };
     }
 
@@ -164,6 +175,7 @@ const durations = [
         const input = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
         if (input) input.checked = true;
       }
+      for (const b of form.querySelectorAll<HTMLInputElement>('input[name="joint"]')) b.checked = (p.joints ?? []).includes(b.value as never);
       allBox.checked = p.zones.length === 0;
       for (const b of zoneBoxes) b.checked = p.zones.includes(b.value);
       updateZoneState();
@@ -190,7 +202,8 @@ const durations = [
 
     function titleOf(p: SessionParams) {
       const zoneNames = p.zones.length === 0 ? 'Corps entier' : zones.filter((z) => p.zones.includes(z.slug)).map((z) => z.name).join(' + ');
-      return `Séance ${GOAL_LABEL[p.goal]} — ${zoneNames} (${p.duration} min)`;
+      const joints = (p.joints ?? []).map((j) => JOINTS.find((x) => x.v === j)?.l.toLowerCase()).filter(Boolean);
+      return `Séance ${GOAL_LABEL[p.goal]} — ${zoneNames} (${p.duration} min)${joints.length ? ` · ménage : ${joints.join(', ')}` : ''}`;
     }
 
     function render(animateIndex = -1) {
@@ -641,6 +654,10 @@ const durations = [
     function generate(p: SessionParams) {
       const names = targetMuscles(zones, p.zones).map((slug) => musclesJson.muscles.find((m) => m.slug === slug)?.name ?? slug);
       const items = generateSession(exercises, names, p, rng);
+      if (items.length === 0) {
+        say('Aucun exercice ne correspond à ces critères : décochez une articulation ou changez de matériel.');
+        return;
+      }
       state = { params: p, items, createdAt: new Date().toISOString(), done: [], sets: [], weights: [] };
       focusIdx = 0;
       stopRest();
@@ -774,6 +791,7 @@ const durations = [
         zones: zoneSlugs,
         equipment: canonicalEquipmentMode((['salle', 'maison', 'halteres', 'corps'].includes(qs.get('equipment') ?? '') ? qs.get('equipment') : 'salle') as EquipmentMode),
         duration: ([30, 45, 60].includes(Number(qs.get('duration'))) ? Number(qs.get('duration')) : 45) as Duration,
+        joints: parseJoints(qs.get('joints')),
       };
       writeParams(p);
       generate(p);
