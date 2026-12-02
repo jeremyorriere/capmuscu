@@ -105,13 +105,45 @@ import { WORK_PERCENTS } from '../../lib/tools';
     <p class="text-sm text-muted mt-4 mb-0">Formule d'Epley, fiable surtout entre 2 et 10 répétitions. Au-delà de 90 %, entraînez-vous toujours avec un partenaire pareur.</p>
   </section>
 
+  <section id="masse-grasse" class="card mt-8 scroll-mt-4" aria-labelledby="t-bf">
+    <h2 id="t-bf">Taux de masse grasse estimé</h2>
+    <p class="text-muted mt-1">Estimation à partir de simples mensurations (méthode de l'US Navy), avec un mètre ruban.</p>
+    <form id="bf" class="mt-4 grid gap-4 sm:grid-cols-2" novalidate>
+      <div>
+        <label for="b-sex" class="font-bold block mb-1">Sexe</label>
+        <select id="b-sex" class="field"><option value="femme">Femme</option><option value="homme">Homme</option></select>
+      </div>
+      <div>
+        <label for="b-height" class="font-bold block mb-1">Taille (cm)</label>
+        <input id="b-height" class="field" type="number" inputmode="numeric" min="120" max="230" value="170" required />
+      </div>
+      <div>
+        <label for="b-neck" class="font-bold block mb-1">Tour de cou (cm)</label>
+        <input id="b-neck" class="field" type="number" inputmode="decimal" min="20" max="70" value="34" required />
+      </div>
+      <div>
+        <label for="b-waist" class="font-bold block mb-1">Tour de taille, au nombril (cm)</label>
+        <input id="b-waist" class="field" type="number" inputmode="decimal" min="40" max="200" value="80" required />
+      </div>
+      <div id="b-hip-wrap">
+        <label for="b-hip" class="font-bold block mb-1">Tour de hanches, au plus large (cm)</label>
+        <input id="b-hip" class="field" type="number" inputmode="decimal" min="50" max="200" value="100" />
+      </div>
+      <div class="sm:col-span-2"><button type="submit" class="btn btn-accent w-full">Estimer ma masse grasse</button></div>
+    </form>
+    <div id="b-result" class="mt-5" role="status" aria-live="polite" hidden>
+      <p class="rounded-xl bg-primary-soft p-4 m-0"><span class="block text-sm text-muted">Masse grasse estimée</span><strong id="b-pct" class="text-3xl"></strong> <span>%</span></p>
+    </div>
+    <p class="text-sm text-muted mt-4 mb-0">Estimation à ±4 points environ : suivez plutôt l'évolution dans le temps, mesurée toujours dans les mêmes conditions.</p>
+  </section>
+
   <section class="mt-8 card" aria-labelledby="t-next">
     <h2 id="t-next">Bientôt : recettes simples et riches en protéines</h2>
     <p class="text-muted mb-0">Une rubrique recettes est en préparation. En attendant, <a class="link" href="/seance/">créez votre séance du jour</a>.</p>
   </section>
 
   <script>
-    import { computeNutrition, estimate1RM, roundLoad } from '../../lib/tools';
+    import { computeNutrition, estimate1RM, estimateBodyFat, roundLoad } from '../../lib/tools';
     import { trackAnalytics } from '../../lib/analytics';
     import type { Activity, NutritionGoal, Sex } from '../../lib/tools';
 
@@ -136,6 +168,21 @@ import { WORK_PERCENTS } from '../../lib/tools';
       show('n-explain', `Pour maintenir votre poids, comptez environ ${fmt(r.maintenance)} kcal par jour. Vos protéines sont calculées à ${String(r.proteinPerKg).replace('.', ',')} g par kilo de poids de corps : répartissez-les sur 3 ou 4 repas.`);
       out.hidden = false;
       trackAnalytics('calculator_used', ['nutrition']);
+    });
+
+    const hipWrap = document.getElementById('b-hip-wrap') as HTMLElement;
+    const syncHip = () => { hipWrap.hidden = val('b-sex') === 'homme'; };
+    document.getElementById('b-sex')!.addEventListener('change', syncHip);
+    syncHip();
+
+    document.getElementById('bf')!.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const sex = val('b-sex') as Sex;
+      const pct = estimateBodyFat({ sex, heightCm: num('b-height'), neckCm: num('b-neck'), waistCm: num('b-waist'), hipCm: num('b-hip') });
+      const out = document.getElementById('b-result')!;
+      out.hidden = false;
+      show('b-pct', pct === null ? '—' : fmt(pct));
+      if (pct !== null) trackAnalytics('calculator_used', ['body_fat']);
     });
 
     document.getElementById('rm')!.addEventListener('submit', (ev) => {

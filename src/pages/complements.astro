@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+const verdicts = [
+  { label: 'Utile', tone: 'bg-primary-soft', items: [
+    { name: 'Créatine monohydrate', body: "Le complément le mieux étudié : elle aide à gagner un peu de force et de masse maigre. 3 à 5 g par jour, tous les jours, sans phase de charge nécessaire. Choisissez la forme monohydrate, la moins chère." },
+    { name: 'Protéines en poudre (whey, végétales)', body: "Pas magiques : c'est simplement une façon pratique d'atteindre son quota de protéines quand l'alimentation ne suffit pas. Si vous couvrez déjà vos besoins avec de vrais aliments, elles ne sont pas nécessaires." },
+    { name: 'Caféine', body: "Un café 30 à 60 minutes avant la séance suffit à améliorer l'énergie et parfois la performance. Évitez-la en fin de journée pour ne pas dégrader votre sommeil." },
+  ] },
+  { label: 'Selon votre situation', tone: 'bg-accent-soft', items: [
+    { name: 'Vitamine D', body: "Utile surtout en hiver ou si vous vous exposez peu au soleil. Un dosage sanguin et l'avis d'un médecin sont préférables à l'automédication." },
+    { name: 'Oméga-3', body: "Intéressants si vous mangez peu de poisson gras. Leur effet sur la prise de muscle est faible : c'est surtout un sujet de santé générale." },
+  ] },
+  { label: 'Peu ou pas utile', tone: 'bg-surface', items: [
+    { name: 'BCAA', body: "Inutiles si vous mangez assez de protéines : vous en consommez déjà suffisamment dans votre alimentation." },
+    { name: 'Brûleurs de graisse', body: "Effet très faible, parfois des effets indésirables (palpitations, nervosité). Un léger déficit calorique et des pas quotidiens font bien mieux." },
+    { name: 'Booster de testostérone', body: "Les résultats sérieux sont absents pour la grande majorité des produits vendus sous ce nom. Votre argent est mieux investi dans une bonne alimentation et du sommeil." },
+  ] },
+];
+---
+<Layout
+  title="Compléments pour la musculation : ce qui sert vraiment | CapMuscu"
+  description="Créatine, protéines, caféine, BCAA, brûleurs de graisse : un guide honnête et sans publicité sur les compléments utiles et inutiles pour la musculation."
+>
+  <Breadcrumb items={[{ name: 'Compléments' }]} />
+  <h1>Compléments : ce qui sert vraiment</h1>
+  <p class="mt-3 max-w-3xl text-muted">CapMuscu ne vend aucun produit et ne touche aucune commission. Voici un avis honnête : l'essentiel des progrès vient de l'entraînement, des repas et du sommeil. Les compléments ne sont qu'un petit bonus.</p>
+
+  {verdicts.map((group) => (
+    <section class="mt-8" aria-labelledby={`v-${group.label}`}>
+      <h2 id={`v-${group.label}`}>{group.label}</h2>
+      <ul class="mt-3 grid gap-4 md:grid-cols-2 list-none p-0">
+        {group.items.map((it) => (
+          <li class={`card ${group.tone}`}>
+            <h3 class="m-0 text-lg">{it.name}</h3>
+            <p class="mt-2 mb-0">{it.body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="card mt-8" aria-labelledby="avant">
+    <h2 id="avant" class="text-xl">Avant d'acheter quoi que ce soit</h2>
+    <ul class="mt-2 mb-0">
+      <li>Calculez vos besoins avec <a class="link" href="/outils/#calories-proteines">l'outil calories et protéines</a>.</li>
+      <li>Vérifiez que le produit est contrôlé et que sa composition est claire.</li>
+      <li>En cas de maladie, de traitement, de grossesse ou si vous avez moins de 18 ans, demandez l'avis d'un médecin.</li>
+    </ul>
+  </section>
+</Layout>

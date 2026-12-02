@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+const mistakes = [
+  { title: "Changer de programme sans cesse", fix: "Gardez le même programme 8 à 12 semaines. C'est la progression de vos charges qui compte, pas la nouveauté." },
+  { title: "Ne pas noter ses séances", fix: "Sans trace, impossible de savoir si vous progressez. Notez charges et répétitions dans votre historique." },
+  { title: "Charger trop lourd, trop vite", fix: "Une technique propre d'abord, puis on ajoute du poids par petits paliers. L'ego est le premier ennemi de vos articulations." },
+  { title: "Négliger les jambes et le dos", fix: "Un physique équilibré passe par tout le corps. Les grands mouvements (squat, tirages, soulevés) donnent les meilleurs résultats." },
+  { title: "Sauter l'échauffement", fix: "Cinq minutes de mobilité et une ou deux séries légères avant le premier exercice lourd réduisent le risque de gêne." },
+  { title: "Manger trop peu de protéines", fix: "Visez environ 1,4 à 1,8 g par kilo de poids de corps selon votre objectif. Calculez-le dans les outils." },
+  { title: "Dormir trop peu", fix: "Le muscle se construit au repos. Sept à neuf heures de sommeil valent mieux que n'importe quel complément." },
+  { title: "Faire trop de séries d'isolation", fix: "Commencez par 1 à 2 exercices polyarticulaires, puis complétez avec de l'isolation si vous avez le temps." },
+  { title: "Vouloir des résultats en 30 jours", fix: "Les progrès naturels se mesurent en mois. Comparez-vous à vous-même d'il y a trois mois, pas à un inconnu en ligne." },
+  { title: "Ignorer la douleur", fix: "Une courbature est normale, une douleur vive ou articulaire ne l'est pas. Arrêtez, remplacez l'exercice, consultez si elle persiste." },
+];
+---
+<Layout
+  title="10 erreurs à éviter en musculation | CapMuscu"
+  description="Les 10 erreurs fréquentes des pratiquants de musculation et comment les corriger : programme, progression, récupération, alimentation."
+>
+  <Breadcrumb items={[{ name: '10 erreurs à éviter' }]} />
+  <h1>10 erreurs à éviter en musculation</h1>
+  <p class="mt-3 max-w-3xl text-muted">Les pièges les plus courants, surtout au début, et comment les corriger simplement.</p>
+
+  <ol class="mt-6 grid gap-4 md:grid-cols-2 list-none p-0">
+    {mistakes.map((m, i) => (
+      <li class="card">
+        <h2 class="m-0 text-lg"><span class="text-primary">{i + 1}.</span> {m.title}</h2>
+        <p class="mt-2 mb-0">{m.fix}</p>
+      </li>
+    ))}
+  </ol>
+
+  <section class="card mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 class="m-0 text-xl">Passer à l'action</h2>
+      <p class="mt-1 mb-0 text-muted">Un plan prêt à l'emploi pour débuter, ou le guide de la progression.</p>
+    </div>
+    <div class="flex flex-wrap gap-2 shrink-0">
+      <a class="btn btn-primary" href="/debutant/">Je débute</a>
+      <a class="btn" href="/progresser/">Progresser</a>
+    </div>
+  </section>
+</Layout>

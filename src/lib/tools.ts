@@ -25,6 +25,30 @@ export function computeNutrition(i: NutritionInput) {
   return { calories, maintenance: Math.round(maintenance / 10) * 10, protein, proteinPerKg: perKg };
 }
 
+export interface BodyFatInput {
+  sex: Sex;
+  heightCm: number;
+  neckCm: number;
+  waistCm: number;
+  hipCm?: number;
+}
+
+/** Méthode de l'US Navy (mensurations) ; retourne null si les mesures sont incohérentes. */
+export function estimateBodyFat(i: BodyFatInput): number | null {
+  const { heightCm: h, neckCm: n, waistCm: w } = i;
+  let pct: number;
+  if (i.sex === 'homme') {
+    if (!(w > n)) return null;
+    pct = 495 / (1.0324 - 0.19077 * Math.log10(w - n) + 0.15456 * Math.log10(h)) - 450;
+  } else {
+    const hip = i.hipCm ?? 0;
+    if (!(w + hip > n)) return null;
+    pct = 495 / (1.29579 - 0.35004 * Math.log10(w + hip - n) + 0.221 * Math.log10(h)) - 450;
+  }
+  if (!Number.isFinite(pct) || pct < 2 || pct > 60) return null;
+  return Math.round(pct * 10) / 10;
+}
+
 /** Formule d'Epley. */
 export function estimate1RM(weight: number, reps: number): number {
   if (reps <= 1) return weight;
