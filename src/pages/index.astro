@@ -57,8 +57,16 @@ const ld = [
       <a href="/seance/" class="btn hero-cta">Créer ma séance</a>
       <a href="/exercices/" class="btn hero-secondary">Explorer les exercices</a>
     </div>
-    <p class="hero-help mt-2 mb-0">Sans compte, sans pression : choisissez votre objectif, votre matériel et le temps dont vous disposez.</p>
-    <h2 class="hero-quick-title mt-6 mb-0 text-base">Démarrer une séance express par zone</h2>
+    <ul class="hero-stats" aria-label="Les atouts de CapMuscu">
+      <li><strong>{exercises.length}</strong> exercices illustrés</li>
+      <li><strong>100 %</strong> gratuit</li>
+      <li><strong>0</strong> compte à créer</li>
+    </ul>
+  </section>
+
+  <section class="zones-section mt-8" aria-labelledby="titre-zones">
+    <h2 id="titre-zones" class="mb-0">Une séance express, en un clic</h2>
+    <p class="text-muted mt-1 mb-0">Choisissez la zone à travailler, on s'occupe du reste.</p>
     <ul class="zone-grid">
       {zoneCards.map((z) => (
         <li>
@@ -75,7 +83,6 @@ const ld = [
         </a>
       </li>
     </ul>
-   
   </section>
 
   <nav class="home-paths mt-6" aria-label="Explorer CapMuscu">
