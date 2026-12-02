@@ -55,6 +55,24 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
             <div id="chart-daily" class="chart"></div>
             <details class="mt-2"><summary class="cursor-pointer font-bold">Voir le tableau</summary><div class="overflow-x-auto"><table class="w-full text-left"><thead><tr class="border-b border-line"><th class="py-2 pr-3">Date</th><th class="py-2 pr-3">Visiteurs</th><th class="py-2 pr-3">Pages vues</th><th class="py-2 pr-3">Séances créées</th><th class="py-2">Terminées</th></tr></thead><tbody id="daily-stats"></tbody></table></div></details>
     </section>
+    <section class="mt-10" aria-labelledby="gsc-heading">
+      <h2 id="gsc-heading">Google Search Console</h2>
+      <p id="gsc-status" class="text-sm text-muted" role="status" aria-live="polite">Chargement…</p>
+      <div id="gsc-content" hidden>
+        <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 m-0">
+          <div class="card"><dt class="text-muted">Clics depuis Google</dt><dd id="gsc-clicks" class="m-0 text-3xl font-extrabold">—</dd></div>
+          <div class="card"><dt class="text-muted">Affichages dans Google</dt><dd id="gsc-impressions" class="m-0 text-3xl font-extrabold">—</dd></div>
+          <div class="card"><dt class="text-muted">Taux de clic</dt><dd id="gsc-ctr" class="m-0 text-3xl font-extrabold">—</dd></div>
+          <div class="card"><dt class="text-muted">Position moyenne</dt><dd id="gsc-position" class="m-0 text-3xl font-extrabold">—</dd></div>
+        </dl>
+        <p id="gsc-period" class="mt-2 text-sm text-muted"></p>
+        <div id="chart-gsc" class="chart"></div>
+        <div class="grid gap-6 md:grid-cols-2 mt-4">
+          <div class="overflow-x-auto"><h3>Requêtes les plus fréquentes</h3><table class="w-full text-left"><thead><tr class="border-b border-line"><th class="py-2 pr-3">Requête</th><th class="py-2 pr-3">Clics</th><th class="py-2">Affichages</th></tr></thead><tbody id="gsc-queries"></tbody></table></div>
+          <div class="overflow-x-auto"><h3>Pages les plus visibles</h3><table class="w-full text-left"><thead><tr class="border-b border-line"><th class="py-2 pr-3">Page</th><th class="py-2 pr-3">Clics</th><th class="py-2">Affichages</th></tr></thead><tbody id="gsc-pages"></tbody></table></div>
+        </div>
+      </div>
+    </section>
     <p id="updated-at" class="mt-6 text-sm text-muted"></p>
     <section class="mt-10" aria-labelledby="subscribers-heading">
       <h2 id="subscribers-heading">Inscriptions email</h2>
@@ -321,6 +339,43 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
         .sort((a, b) => b.value - a.value));
     }
 
+    async function loadSearchConsole() {
+      const gscStatus = document.getElementById('gsc-status')!;
+      const content = document.getElementById('gsc-content')!;
+      try {
+        const response = await fetch('/api/admin/search-console', { headers: { Accept: 'application/json' } });
+        const data = await response.json() as {
+          configured?: boolean; error?: string; startDate: string; endDate: string;
+          totals: { clicks: number; impressions: number; ctr: number; position: number };
+          daily: { key: string; clicks: number; impressions: number }[];
+          queries: { key: string; clicks: number; impressions: number }[];
+          pages: { key: string; clicks: number; impressions: number }[];
+        };
+        if (!response.ok) throw new Error(data.error || 'Search Console indisponible.');
+        if (!data.configured) {
+          gscStatus.textContent = 'Search Console n’est pas encore connecté : ajoutez GSC_SERVICE_ACCOUNT_JSON et GSC_SITE_URL dans Vercel (voir le README).';
+          return;
+        }
+        document.getElementById('gsc-clicks')!.textContent = format(data.totals.clicks);
+        document.getElementById('gsc-impressions')!.textContent = format(data.totals.impressions);
+        document.getElementById('gsc-ctr')!.textContent = `${(data.totals.ctr * 100).toFixed(1).replace('.', ',')} %`;
+        document.getElementById('gsc-position')!.textContent = data.totals.position ? data.totals.position.toFixed(1).replace('.', ',') : '—';
+        document.getElementById('gsc-period')!.textContent = `Du ${dateLabel(data.startDate)} au ${dateLabel(data.endDate)} (Google publie ses données avec ~2 jours de retard).`;
+        columnChart(document.getElementById('chart-gsc')!,
+          data.daily.map((d) => ({ label: d.key.slice(5), values: [d.clicks, d.impressions] })),
+          ['Clics', 'Affichages']);
+        for (const [id, rows] of [['gsc-queries', data.queries], ['gsc-pages', data.pages]] as const) {
+          const target = document.getElementById(id)!;
+          target.replaceChildren();
+          for (const row of rows) addRow(target, [row.key.replace(/^https?:\/\/[^/]+/, '') || '/', format(row.clicks), format(row.impressions)]);
+        }
+        gscStatus.hidden = true;
+        content.hidden = false;
+      } catch (error) {
+        gscStatus.textContent = error instanceof Error ? error.message : 'Search Console indisponible.';
+      }
+    }
+
     async function loadDashboard() {
       status.textContent = 'Chargement des statistiques…';
       status.hidden = false;
@@ -367,6 +422,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
       ]);
       renderCharts(data);
       await loadSubscribers();
+      void loadSearchConsole();
       document.getElementById('updated-at')!.textContent = `Mis à jour le ${new Date(data.generatedAt).toLocaleString('fr-FR')} · Données conservées ${data.retentionMonths} mois.`;
       status.hidden = true;
       dashboard.hidden = false;

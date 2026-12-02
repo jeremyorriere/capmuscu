@@ -5,6 +5,8 @@ export interface ServerEnv {
   BLOB_STORE_ID?: string;
   BLOB_READ_WRITE_TOKEN?: string;
   VERCEL_OIDC_TOKEN?: string;
+  GSC_SERVICE_ACCOUNT_JSON?: string;
+  GSC_SITE_URL?: string;
 }
 
 export const jsonResponse = (status: number, body: unknown): Response =>

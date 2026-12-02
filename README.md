@@ -127,6 +127,16 @@ Le tableau de bord est accessible à `/admin/`. La connexion vérifie le mot de 
 
 Après la mise en ligne, soumettez `https://capmuscu.fr/sitemap-index.xml` dans la Google Search Console.
 
+#### Google Search Console dans l'admin (optionnel)
+
+L'admin affiche clics, affichages, taux de clic, position, requêtes et pages sur 28 jours. Configuration :
+
+1. Dans Google Cloud, activez l'API « Google Search Console API », créez un compte de service et téléchargez sa clé JSON.
+2. Dans Search Console > Paramètres > Utilisateurs et autorisations, ajoutez l'e-mail du compte de service (accès « Restreint » suffit).
+3. Dans Vercel, définissez `GSC_SERVICE_ACCOUNT_JSON` (contenu complet du JSON) et `GSC_SITE_URL` (ex. `sc-domain:capmuscu.fr` ou `https://capmuscu.fr/`), puis redéployez.
+
+Sans ces variables, l'admin indique simplement que Search Console n'est pas connecté.
+
 ## Accessibilité
 
 Contraste élevé par défaut, mode sombre, police de base 16 px ajustée selon l'écran, cibles tactiles d'au moins 48 px, navigation clavier avec lien d'évitement et focus visible, régions `aria-live` pour les résultats. Le contenu est donné à titre informatif et ne remplace pas un avis médical.
