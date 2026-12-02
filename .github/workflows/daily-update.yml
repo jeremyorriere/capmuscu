@@ -2,9 +2,9 @@ name: Mise à jour quotidienne
 
 on:
   schedule:
-    # 05h00 heure de Paris : 03h00 UTC l'été (CEST), 04h00 UTC l'hiver (CET).
-    - cron: '0 3 * * *'
-    - cron: '0 4 * * *'
+    # Une fois par jour, tôt le matin. GitHub peut retarder le déclenchement :
+    # on ne filtre donc pas sur l'heure, sinon la mise à jour est ignorée.
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:
