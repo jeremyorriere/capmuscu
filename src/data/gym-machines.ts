@@ -9,8 +9,8 @@ export interface GymMachine {
 
 export const gymMachines: GymMachine[] = [
   { category: 'Jambes et fessiers', name: 'Leg Press', description: 'Presse à cuisses assise ou inclinée', searchTerms: ['presse à cuisses', 'leg press'], exerciseSlug: 'presse-cuisses', linkLabel: 'Fiche du mouvement' },
-  { category: 'Jambes et fessiers', name: 'Hack Squat / Pendulum Squat', description: 'Presse à squat guidée, à disques', searchTerms: ['hack squat', 'pendulum squat'], exerciseSlug: 'hack-squat-machine', linkLabel: 'Fiche du hack squat' },
-  { category: 'Jambes et fessiers', name: 'Belt Squat', description: 'Squat avec ceinture à la taille', searchTerms: ['belt squat', 'squat avec ceinture'], exerciseSlug: 'hack-squat-machine', linkLabel: 'Fiche d’un squat guidé similaire' },
+  { category: 'Jambes et fessiers', name: 'Hack Squat / Pendulum Squat', description: 'Presse à squat guidée, à disques', searchTerms: ['hack squat', 'pendulum squat'], exerciseSlug: 'hack-squat-a-la-machine', linkLabel: 'Fiche du hack squat' },
+  { category: 'Jambes et fessiers', name: 'Belt Squat', description: 'Squat avec ceinture à la taille', searchTerms: ['belt squat', 'squat avec ceinture'], exerciseSlug: 'hack-squat-a-la-machine', linkLabel: 'Fiche d’un squat guidé similaire' },
   { category: 'Jambes et fessiers', name: 'Leg Extension', description: 'Extension des jambes — quadriceps', searchTerms: ['leg extension', 'extension des jambes'], exerciseSlug: 'leg-extension', linkLabel: 'Fiche du mouvement' },
   { category: 'Jambes et fessiers', name: 'Leg Curl assis ou allongé', description: 'Flexion des jambes — ischio-jambiers', searchTerms: ['leg curl', 'curl ischio-jambiers', 'ischio-jambiers'], exerciseSlug: 'leg-curl-assis-2', linkLabel: 'Fiche du leg curl assis' },
   { category: 'Jambes et fessiers', name: 'Abducteurs', description: 'Écartement des cuisses — moyen fessier', searchTerms: ['abducteurs', 'abduction des hanches'], exerciseSlug: 'abducteurs-a-la-machine', linkLabel: 'Fiche du mouvement' },

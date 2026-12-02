@@ -67,7 +67,7 @@ const BY_SLUG: Record<string, string> = {
   'curl-biceps-serviette': 'curl', 'mollets-pointes-pieds': 'mollets', 'mollets-une-jambe': 'mollets',
   'hip-thrust-haltere': 'pont', 'curl-ischio-serviette': 'pont', 'pont-fessier': 'pont', 'pont-fessier-un-pied': 'pont',
   'inclinaison-buste-halteres': 'charniere', 'bonjour-poids-du-corps': 'charniere', 'balancier-halteres': 'charniere',
-  'fentes-arriere-halteres': 'fente', 'squat-bulgare': 'fente', 'anges-au-mur': 'developpe', thruster: 'squat',
+  'fentes-arriere-halteres': 'fente', 'squat-bulgare': 'fente', thruster: 'squat',
   'thruster-halteres': 'squat',
 };
 

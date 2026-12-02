@@ -29,18 +29,11 @@ const alternatives = e ? e.alternatives.map((id) => exerciseById(id)).filter((x)
 const zone = muscle ? zones.find((z) => z.muscles.includes(muscle.slug)) : null;
 const titleQualifiers: Record<string, string> = {
   'pompes-pieds-surelevees': 'sur marche ou banc',
-  'pompes-pieds-sureleves': 'variante au banc',
-  'hack-squat-machine': 'apprendre le mouvement guidé',
   'hack-squat-a-la-machine': 'placement sur la machine',
   'crunch-inverse': 'bascule contrôlée du bassin',
-  'crunch-inverse-2': 'genoux vers la poitrine',
-  'pallof-press': 'anti-rotation au câble',
   'pallof-press-a-la-poulie': 'stabiliser le tronc',
-  'developpe-arnold': 'rotation des poignets',
   'developpe-arnold-aux-halteres': 'poussée avec haltères',
-  'good-morning-barre': 'apprendre la charnière de hanche',
   'good-morning-a-la-barre': 'technique à la barre',
-  'curl-incline-halteres': 'bras derrière le buste',
   'curl-incline-aux-halteres': 'curl sur banc incliné',
 };
 

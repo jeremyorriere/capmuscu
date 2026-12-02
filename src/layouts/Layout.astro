@@ -27,6 +27,7 @@ const nav: { href: string; label: string; short: string; icon: IconName; match: 
   { href: '/seance/', label: 'Créer ma séance', short: 'Ma séance', icon: 'listChecks', match: (p) => p.startsWith('/seance') },
   { href: '/exercices/', label: 'Exercices', short: 'Exercices', icon: 'dumbbell', match: (p) => p.startsWith('/exercices') || p.startsWith('/muscles') },
   { href: '/outils/', label: 'Outils', short: 'Outils', icon: 'calculator', match: (p) => p.startsWith('/outils') },
+  { href: '/compte/', label: 'Mon espace', short: 'Espace', icon: 'personStanding', match: (p) => p.startsWith('/compte') || p.startsWith('/favoris') || p.startsWith('/historique') || p.startsWith('/programmes') || p.startsWith('/objectifs') },
 ];
 ---
 <!doctype html>
@@ -66,7 +67,7 @@ const nav: { href: string; label: string; short: string; icon: IconName; match: 
       } catch (e) {}
     </script>
   </head>
-  <body class="min-h-screen flex flex-col pb-24 md:pb-0">
+  <body class="min-h-screen flex flex-col pb-24 lg:pb-0">
     <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-primary">Aller au contenu</a>
     <header class="site-header">
       <div class="mx-auto max-w-5xl px-4 py-2.5 flex items-center justify-between gap-3">
@@ -74,7 +75,7 @@ const nav: { href: string; label: string; short: string; icon: IconName; match: 
           <img src="/favicon.svg" alt="" width="36" height="36" />
           CapMuscu
         </a>
-        <nav aria-label="Navigation principale" class="hidden md:block">
+        <nav aria-label="Navigation principale" class="hidden lg:block">
           <ul class="flex gap-1 list-none p-0 m-0">
             {nav.map((n) => (
               <li>
@@ -129,7 +130,7 @@ const nav: { href: string; label: string; short: string; icon: IconName; match: 
               <li><a href="/objectifs/" class="min-h-11 flex items-center">Mes objectifs</a></li>
               <li><a href="/historique/" class="min-h-11 flex items-center">Mon historique</a></li>
               <li><a href="/outils/" class="min-h-11 flex items-center">Outils</a></li>
-              <li><a href="/compte/" class="min-h-11 flex items-center">Mon compte et favoris</a></li>
+              <li><a href="/compte/" class="min-h-11 flex items-center">Mon espace</a></li>
               <li><a href="/favoris/" class="min-h-11 flex items-center">Mes favoris</a></li>
               <li><a href="/installer/" class="min-h-11 flex items-center">Installer l'app</a></li>
             </ul>
@@ -149,7 +150,7 @@ const nav: { href: string; label: string; short: string; icon: IconName; match: 
 
     <AnalyticsConsent />
 
-    <nav class="bottom-nav md:hidden" aria-label="Navigation mobile">
+    <nav class="bottom-nav lg:hidden" aria-label="Navigation mobile">
       <ul>
         {nav.map((n) => (
           <li>

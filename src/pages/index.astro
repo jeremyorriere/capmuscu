@@ -50,11 +50,15 @@ const ld = [
   jsonLd={ld}
 >
   <section class="hero" aria-labelledby="titre-zone">
-    <h1 id="titre-zone">Que voulez-vous travailler aujourd'hui ?</h1>
-    <p class="hero-sub text-lg mt-2 mb-0">Choisissez le parcours qui vous convient : guidé, ou séance express par zone.</p>
-    <a href="/seance/" class="btn hero-cta mt-4">Créer ma séance, étape par étape</a>
-    <p class="hero-help mt-2 mb-0">Choisissez votre objectif, les zones, le matériel et la durée. Vous pourrez tout modifier ensuite.</p>
-    <h2 class="hero-quick-title mt-6 mb-0 text-base">Ou démarrer une séance express par zone</h2>
+    <p class="hero-kicker">CapMuscu · entraînement sans compte</p>
+    <h1 id="titre-zone">Votre entraînement, à votre rythme.</h1>
+    <p class="hero-sub text-lg mt-2 mb-0">Des séances adaptées, des exercices expliqués clairement et des outils gratuits pour progresser.</p>
+    <div class="flex flex-wrap gap-3 mt-4">
+      <a href="/seance/" class="btn hero-cta">Créer ma séance</a>
+      <a href="/exercices/" class="btn hero-secondary">Explorer les exercices</a>
+    </div>
+    <p class="hero-help mt-2 mb-0">Sans compte, sans pression : choisissez votre objectif, votre matériel et le temps dont vous disposez.</p>
+    <h2 class="hero-quick-title mt-6 mb-0 text-base">Démarrer une séance express par zone</h2>
     <ul class="zone-grid">
       {zoneCards.map((z) => (
         <li>
@@ -73,6 +77,24 @@ const ld = [
     </ul>
    
   </section>
+
+  <nav class="home-paths mt-6" aria-label="Explorer CapMuscu">
+    <a href="/exercices/" class="card home-path-card">
+      <span class="home-path-icon"><Fragment set:html={icon('dumbbell', 24)} /></span>
+      <span><strong>Explorer les exercices</strong><small>{exercises.length} fiches détaillées, classées par muscle et matériel.</small></span>
+      <Fragment set:html={icon('arrowRight', 20)} />
+    </a>
+    <a href="/programmes/" class="card home-path-card">
+      <span class="home-path-icon"><Fragment set:html={icon('target', 24)} /></span>
+      <span><strong>Suivre un programme</strong><small>Organisez vos entraînements sur 4 ou 8 semaines.</small></span>
+      <Fragment set:html={icon('arrowRight', 20)} />
+    </a>
+    <a href="/compte/" class="card home-path-card">
+      <span class="home-path-icon"><Fragment set:html={icon('personStanding', 24)} /></span>
+      <span><strong>Mon espace</strong><small>Retrouvez favoris, historique et synchronisation facultative.</small></span>
+      <Fragment set:html={icon('arrowRight', 20)} />
+    </a>
+  </nav>
 
   <section class="mt-12" aria-labelledby="titre-decouverte">
     <h2 id="titre-decouverte">L'exercice découverte du jour</h2>
@@ -120,17 +142,6 @@ const ld = [
         <h3>Calculateur de charge maximale (1RM)</h3>
         
       </a>
-    </div>
-  </section>
-
-  <section class="card mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" aria-labelledby="titre-suivi">
-    <div>
-      <h2 id="titre-suivi" class="m-0 text-xl">Garder le rythme</h2>
-      <p class="mt-1 mb-0 text-muted">Un programme sur 4 ou 8 semaines, et un compte facultatif pour retrouver vos données.</p>
-    </div>
-    <div class="flex flex-wrap gap-2 shrink-0">
-      <a class="btn btn-primary" href="/programmes/">Mon programme</a>
-      <a class="btn" href="/compte/">Mon compte</a>
     </div>
   </section>
 

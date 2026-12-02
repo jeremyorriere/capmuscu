@@ -1,6 +1,6 @@
 ﻿# CapMuscu — capmuscu.fr
 
-Compagnon de musculation gratuit, lumineux et accessible à tous les âges : générateur de séance avec bouton « Machine prise », encyclopédie de 913 exercices, outils pratiques (calories, protéines, 1RM) et veille quotidienne.
+Compagnon de musculation gratuit, lumineux et accessible à tous les âges : générateur de séance avec bouton « Machine prise », encyclopédie de 849 exercices, outils pratiques (calories, protéines, 1RM) et veille quotidienne.
 
 Stack : Astro (SSG, TypeScript strict), Tailwind CSS 4, données JSON locales, fonctions Vercel et Vercel Blob privé. Aucun compte n'est nécessaire pour utiliser le site et les données d'entraînement restent sur l'appareil. Les inscriptions email ne sont enregistrées qu'après consentement ; aucun email n'est envoyé automatiquement.
 
@@ -21,7 +21,7 @@ Pour tester aussi les API Vercel en local, installez la CLI Vercel (`npm install
 
 | Chemin | Rôle |
 | --- | --- |
-| `src/data/exercises.json` | Base des exercices (913) |
+| `src/data/exercises.json` | Base des exercices (849) |
 | `src/data/muscles.json` | Muscles et zones (accueil / générateur) |
 | `src/data/news.json` | Actus et études (écrit par le collecteur) |
 | `src/data/recipes.json` | Modèle des recettes (3 exemples, futur `/recettes`) |
@@ -78,6 +78,7 @@ Complétez `src/data/recipes.json` (modèle déjà en place : nom, durée, prot�
 - `<BodyMap />` : silhouette SVG (face et dos) ; muscle principal en bleu vif pulsé, muscles secondaires en bleu doux.
 - `<ExerciseMotion />` : alternance départ / arrivée toutes les 0,9 s avec bouton Pause / Lecture. Sans photos (ou si une image ne charge pas), un schéma vectoriel et la silhouette s'affichent à la place.
 - Photos : base libre de droits [yuhonas/free-exercise-db](https://github.com/yuhonas/free-exercise-db) (licence Unlicense). La correspondance est dans `src/data/exercise-media.json` (id CapMuscu → id free-exercise-db).
+- Cinq mouvements absents du catalogue ont été repérés dans ce jeu de données public ; les fiches françaises et leurs consignes sont rédigées pour CapMuscu, sans reprendre les textes de la source.
 - Pour (re)télécharger les images dans `public/images/exercises/<slug>/0.jpg` et `1.jpg` et renseigner le champ `images` : `npm run fetch-images` (derrière un proxy d'entreprise : `$env:NODE_OPTIONS="--use-system-ca"` avant la commande).
 - Pour associer un nouvel exercice : ajoutez sa ligne dans `exercise-media.json`, puis relancez la commande.
 - `npm test` vérifie que chaque image référencée existe.

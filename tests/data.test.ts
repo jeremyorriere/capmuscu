@@ -13,8 +13,8 @@ const filled = (v: unknown): boolean => {
 };
 
 describe('exercises.json', () => {
-  it('contient   au moins 900 exercices', () => {
-      expect(exercisesJson.length).toBeGreaterThanOrEqual(900);
+  it('contient au moins 849 exercices', () => {
+    expect(exercisesJson.length).toBeGreaterThanOrEqual(849);
   });
 
   it('a des identifiants et slugs uniques, valides et cohérents', () => {

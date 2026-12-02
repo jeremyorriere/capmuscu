@@ -7,19 +7,107 @@ import legal from '../data/legal.json';
 const exercises = exercisesJson.map(({ slug, name }) => ({ slug, name }));
 ---
 <Layout
-  title="Mon compte CapMuscu"
+  title="Mon espace CapMuscu"
   description="Connectez-vous pour sauvegarder et synchroniser votre historique, vos modèles, favoris, programmes guidés et objectifs."
   noindex
 >
-  <Breadcrumb items={[{ name: 'Mon compte' }]} />
-  <h1>Mon compte CapMuscu</h1>
-  <p class="mt-3 max-w-3xl text-muted">
-    Utilisez votre compte pour sauvegarder vos données d'entraînement et les retrouver sur un autre appareil.
-    Vous pouvez continuer à utiliser CapMuscu sans compte.
-  </p>
+  <Breadcrumb items={[{ name: 'Mon espace' }]} />
+  <section class="space-hero" aria-labelledby="space-title">
+    <p class="space-kicker">CapMuscu · votre carnet d’entraînement</p>
+    <h1 id="space-title">Bonjour <span aria-hidden="true">👋</span></h1>
+    <p>Retrouvez ici vos séances, votre rythme et vos exercices enregistrés. Vos données restent sur cet appareil, sans compte.</p>
+    <a class="btn btn-primary" href="/seance/">Créer ma séance</a>
+  </section>
+
+  <nav class="space-nav mt-6" aria-label="Les rubriques de mon espace">
+    <a href="#seance">Mes séances</a>
+    <a href="#journal">Journal</a>
+    <a href="#enregistres">Enregistrés</a>
+    <a href="#sauvegarde">Sauvegarde</a>
+  </nav>
+
+  <p id="space-error" class="card mt-6 text-muted" role="status" aria-live="polite" hidden></p>
+
+  <section id="seance" class="space-section" aria-labelledby="sessions-title">
+    <div class="space-section-heading">
+      <div>
+        <p class="space-kicker">Entraînement</p>
+        <h2 id="sessions-title">Mes séances</h2>
+      </div>
+      <a class="link font-bold" href="/programmes/">Voir mon programme</a>
+    </div>
+    <div class="space-dashboard-grid mt-4">
+      <article class="card space-feature-card">
+        <p class="space-card-kicker">Cette semaine</p>
+        <p id="week-progress-text" class="space-progress-text">0 séance terminée sur 2</p>
+        <progress id="week-progress" class="space-progress" value="0" max="2" aria-label="Progression de l’objectif de séances cette semaine">0 sur 2</progress>
+        <p id="week-goal-note" class="mt-2 mb-0 text-sm text-muted">Votre objectif hebdomadaire est conservé sur cet appareil.</p>
+        <a class="link mt-3 inline-block font-bold" href="/objectifs/">Ajuster mon objectif</a>
+      </article>
+      <article class="card">
+        <p class="space-card-kicker">Mon programme</p>
+        <p id="plan-summary" class="mt-2 mb-0 font-bold">Aucun programme enregistré pour le moment.</p>
+        <ul id="planned-workouts" class="mt-3 space-y-2 list-none p-0" hidden></ul>
+        <a id="plan-link" class="btn mt-4" href="/programmes/">Créer un programme</a>
+      </article>
+    </div>
+    <dl class="pills space-stats mt-4" aria-label="Mes repères d’entraînement">
+      <div class="pill"><dt>Séances terminées</dt><dd id="space-session-count">0</dd></div>
+      <div class="pill"><dt>Séries réalisées</dt><dd id="space-set-count">0</dd></div>
+      <div class="pill"><dt>Semaines actives (4 dernières)</dt><dd id="space-week-count">0</dd></div>
+    </dl>
+  </section>
+
+  <section id="journal" class="space-section" aria-labelledby="journal-title">
+    <div class="space-section-heading">
+      <div>
+        <p class="space-kicker">Votre progression</p>
+        <h2 id="journal-title">Mon journal</h2>
+      </div>
+      <a class="link font-bold" href="/historique/">Tout l’historique</a>
+    </div>
+    <p id="journal-empty" class="card mt-4 text-muted" hidden>Aucune séance terminée pour le moment. Votre journal se remplira lorsque vous ajouterez une séance à votre historique.</p>
+    <ul id="recent-workouts" class="mt-4 grid gap-3 list-none p-0"></ul>
+  </section>
+
+  <section id="enregistres" class="space-section" aria-labelledby="saved-title">
+    <div class="space-section-heading">
+      <div>
+        <p class="space-kicker">À retrouver rapidement</p>
+        <h2 id="saved-title">Mes éléments enregistrés</h2>
+      </div>
+    </div>
+    <div class="space-dashboard-grid mt-4">
+      <article class="card">
+        <h3>Mes modèles de séance</h3>
+        <p id="template-count" class="text-sm text-muted">Aucun modèle enregistré.</p>
+        <ul id="template-list" class="mt-3 space-y-2 list-none p-0"></ul>
+        <a class="link mt-3 inline-block font-bold" href="/seance/#saved-section">Gérer mes modèles</a>
+      </article>
+      <article class="card">
+        <h3>Mes exercices favoris</h3>
+        <p id="favorites-empty" class="mt-2 text-muted">Aucun favori pour le moment. Ajoutez-en depuis une fiche ou une liste d'exercices.</p>
+        <ul id="favorites-list" class="mt-3 grid gap-2 sm:grid-cols-2 list-none p-0"></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="sauvegarde" class="space-section" aria-labelledby="backup-title">
+    <div class="space-section-heading">
+      <div>
+        <p class="space-kicker">Vos données, votre choix</p>
+        <h2 id="backup-title">Sauvegarde et synchronisation</h2>
+      </div>
+    </div>
+    <article class="card mt-4">
+      <h3>Sauvegarde sur cet appareil</h3>
+      <p class="text-muted">Les séances, favoris et programmes restent dans le navigateur. Exportez régulièrement votre historique pour le conserver ou le transférer.</p>
+      <a class="btn" href="/historique/#backup-title">Exporter ou importer mon historique</a>
+    </article>
 
   <section id="signed-out" class="card mt-6 max-w-2xl" aria-labelledby="signin-title">
-    <h2 id="signin-title">Se connecter ou créer un compte</h2>
+    <h3 id="signin-title">Synchroniser entre appareils</h3>
+    <p class="text-muted">La connexion est facultative. Une fois connecté, choisissez quand fusionner ou restaurer vos données.</p>
     <form id="email-form" class="mt-4 grid gap-3">
       <label for="account-email" class="font-bold">Votre adresse email</label>
       <input id="account-email" class="field" type="email" autocomplete="email" required maxlength="254" />
@@ -92,11 +180,6 @@ const exercises = exercisesJson.map(({ slug, name }) => ({ slug, name }));
       </form>
     </section>
 
-    <section class="card mt-6" aria-labelledby="favorites-title">
-      <h2 id="favorites-title">Mes exercices favoris</h2>
-      <p id="favorites-empty" class="mt-2 text-muted">Aucun favori pour le moment. Ajoutez-en depuis une fiche ou une liste d'exercices.</p>
-      <ul id="favorites-list" class="mt-3 grid gap-2 sm:grid-cols-2 list-none p-0"></ul>
-    </section>
   </section>
 
   <p id="account-error" class="card mt-6 max-w-2xl text-muted" role="status" aria-live="polite" hidden>
@@ -108,6 +191,7 @@ const exercises = exercisesJson.map(({ slug, name }) => ({ slug, name }));
     <a class="link" href="/historique/">Mon historique</a>. Pour demander la suppression de votre compte et de ses données,
     contactez-nous par <a class="link" href={`mailto:${legal.contactEmail}`}>email</a>.
   </p>
+  </section>
 
   <script id="exercise-data" type="application/json" set:html={JSON.stringify(exercises).replace(/</g, '\\u003c')} />
   <script>
@@ -125,11 +209,11 @@ const exercises = exercisesJson.map(({ slug, name }) => ({ slug, name }));
     } from 'firebase/auth';
     import { deleteDoc, doc, getDoc, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
     import { auth, db } from '../lib/firebase';
-    import { KEY_HISTORY, isEntry, mergeEntries } from '../lib/history';
+    import { KEY_HISTORY, isEntry, mergeEntries, recentWeeks, totalSets } from '../lib/history';
     import type { HistoryEntry } from '../lib/history';
     import { isPublicProfile, profileInitials, PROFILE_COLORS } from '../lib/public-profile';
     import type { SavedSessionTemplate } from '../lib/session-templates';
-    import { isTrainingPlan, isWeeklyGoal, KEY_TRAINING_PLAN, KEY_WEEKLY_GOAL } from '../lib/training-plans';
+    import { isTrainingPlan, isWeeklyGoal, KEY_TRAINING_PLAN, KEY_WEEKLY_GOAL, localDateKey, plannedWorkouts, workoutsThisWeek } from '../lib/training-plans';
     import type { TrainingPlan } from '../lib/training-plans';
 
     const KEY_TEMPLATES = 'capmuscu-seances-gardees';
@@ -276,13 +360,18 @@ const exercises = exercisesJson.map(({ slug, name }) => ({ slug, name }));
       await batch.commit();
     }
 
-    function renderFavorites() {
-      let favorites: string[] = [];
-      try {
-        favorites = readLocal(KEY_FAVORITES, (value): value is string => typeof value === 'string');
-      } catch {
-        setStatus('Les favoris de cet appareil sont illisibles. Ils n’ont pas été modifiés.');
-        return;
+    function renderFavorites(favorites?: string[]) {
+      if (!favorites) {
+        try {
+          favorites = readLocal(KEY_FAVORITES, (value): value is string => typeof value === 'string');
+        } catch {
+          const error = document.querySelector<HTMLElement>('#space-error');
+          if (error) {
+            error.hidden = false;
+            error.textContent = 'Les favoris de cet appareil sont illisibles. Ils n’ont pas été modifiés.';
+          }
+          return;
+        }
       }
       const list = document.querySelector<HTMLUListElement>('#favorites-list');
       const empty = document.querySelector<HTMLElement>('#favorites-empty');
@@ -303,6 +392,121 @@ const exercises = exercisesJson.map(({ slug, name }) => ({ slug, name }));
           li.append(link);
         }
         list.append(li);
+      }
+    }
+
+    function renderDashboard() {
+      const error = document.querySelector<HTMLElement>('#space-error');
+      try {
+        const history = readLocal(KEY_HISTORY, isEntry).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+        const templates = readLocal(KEY_TEMPLATES, isTemplate);
+        const favorites = readLocal(KEY_FAVORITES, (value): value is string => typeof value === 'string');
+        const goalRaw = localStorage.getItem(KEY_WEEKLY_GOAL);
+        const weeklyGoal = goalRaw === null ? 2 : Number(goalRaw);
+        if (!isWeeklyGoal(weeklyGoal)) throw new Error('L’objectif hebdomadaire local est invalide.');
+
+        const currentWeek = workoutsThisWeek(history, new Date());
+        const progress = document.querySelector<HTMLProgressElement>('#week-progress');
+        const progressText = document.querySelector<HTMLElement>('#week-progress-text');
+        const goalNote = document.querySelector<HTMLElement>('#week-goal-note');
+        if (progress) {
+          progress.max = weeklyGoal;
+          progress.value = Math.min(currentWeek, weeklyGoal);
+        }
+        if (progressText) progressText.textContent = `${currentWeek} séance${currentWeek > 1 ? 's' : ''} terminée${currentWeek > 1 ? 's' : ''} sur ${weeklyGoal} cette semaine`;
+        if (goalNote) {
+          goalNote.textContent = currentWeek >= weeklyGoal
+            ? 'Objectif atteint : gardez le rythme qui vous convient.'
+            : `Encore ${weeklyGoal - currentWeek} séance${weeklyGoal - currentWeek > 1 ? 's' : ''} pour atteindre votre objectif.`;
+        }
+
+        const planRaw = localStorage.getItem(KEY_TRAINING_PLAN);
+        const plan: unknown = planRaw ? JSON.parse(planRaw) : null;
+        if (plan !== null && !isTrainingPlan(plan)) throw new Error('Le programme local est invalide.');
+        const planSummary = document.querySelector<HTMLElement>('#plan-summary');
+        const planLink = document.querySelector<HTMLAnchorElement>('#plan-link');
+        const plannedList = document.querySelector<HTMLUListElement>('#planned-workouts');
+        if (planSummary && planLink && plannedList) {
+          plannedList.replaceChildren();
+          if (plan) {
+            const goalLabels = { sante: 'Reprise et forme générale', muscle: 'Prise de muscle', force: 'Force' };
+            const equipmentLabels = { salle: 'Salle de sport', maison: 'Maison', corps: 'Poids du corps' };
+            planSummary.textContent = `${goalLabels[plan.goal]} · ${equipmentLabels[plan.equipment]} · ${plan.duration} min par séance · ${plan.weeks} semaines`;
+            planLink.textContent = 'Gérer mon programme';
+            const nextWorkouts = plannedWorkouts(plan, history)
+              .filter((workout) => workout.date >= localDateKey(new Date()) && !workout.completed)
+              .slice(0, 3);
+            plannedList.hidden = nextWorkouts.length === 0;
+            for (const workout of nextWorkouts) {
+              const item = document.createElement('li');
+              const date = new Date(`${workout.date}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+              item.textContent = date;
+              plannedList.append(item);
+            }
+            if (nextWorkouts.length === 0) {
+              planSummary.textContent += ' · Aucune séance future à afficher.';
+            }
+          } else {
+            planSummary.textContent = 'Aucun programme enregistré pour le moment.';
+            plannedList.hidden = true;
+            planLink.textContent = 'Créer un programme';
+          }
+        }
+
+        const stats = [
+          ['#space-session-count', history.length],
+          ['#space-set-count', totalSets(history)],
+          ['#space-week-count', recentWeeks(history)],
+        ] as const;
+        for (const [selector, value] of stats) {
+          const element = document.querySelector<HTMLElement>(selector);
+          if (element) element.textContent = String(value);
+        }
+
+        const recentList = document.querySelector<HTMLUListElement>('#recent-workouts');
+        const journalEmpty = document.querySelector<HTMLElement>('#journal-empty');
+        if (recentList && journalEmpty) {
+          recentList.replaceChildren();
+          journalEmpty.hidden = history.length > 0;
+          for (const entry of history.slice(0, 3)) {
+            const item = document.createElement('li');
+            item.className = 'card space-journal-card';
+            const link = document.createElement('a');
+            link.className = 'link font-bold';
+            link.href = '/historique/#list-section';
+            link.textContent = `${new Date(entry.date).toLocaleDateString('fr-FR', { dateStyle: 'long' })} · ${entry.title}`;
+            const detail = document.createElement('p');
+            detail.className = 'mt-2 mb-0 text-sm text-muted';
+            const completedSets = totalSets([entry]);
+            detail.textContent = `${entry.items.length} exercice${entry.items.length === 1 ? '' : 's'} · ${completedSets} série${completedSets === 1 ? '' : 's'} réalisée${completedSets === 1 ? '' : 's'}`;
+            item.append(link, detail);
+            recentList.append(item);
+          }
+        }
+
+        const templateCount = document.querySelector<HTMLElement>('#template-count');
+        const templateList = document.querySelector<HTMLUListElement>('#template-list');
+        if (templateCount && templateList) {
+          templateCount.textContent = templates.length
+            ? `${templates.length} modèle${templates.length === 1 ? '' : 's'} enregistré${templates.length === 1 ? '' : 's'} sur cet appareil.`
+            : 'Aucun modèle enregistré.';
+          templateList.replaceChildren();
+          const goalLabels = { sante: 'Reprise et forme générale', muscle: 'Prise de muscle', force: 'Force' };
+          for (const template of templates.slice(0, 3)) {
+            const item = document.createElement('li');
+            item.textContent = `${goalLabels[template.params.goal]} · ${template.params.duration} min`;
+            templateList.append(item);
+          }
+        }
+
+        renderFavorites(favorites);
+        if (error) error.hidden = true;
+      } catch (caught) {
+        console.error('CapMuscu: local dashboard data could not be read.', caught);
+        if (error) {
+          error.hidden = false;
+          error.textContent = 'Impossible de charger toutes les données de cet appareil. Elles n’ont pas été modifiées ; consultez les pages Historique ou Programmes pour vérifier les données concernées.';
+        }
       }
     }
 
@@ -511,7 +715,10 @@ const exercises = exercisesJson.map(({ slug, name }) => ({ slug, name }));
       });
     });
 
-    window.addEventListener('capmuscu:favorites-changed', renderFavorites);
+    window.addEventListener('capmuscu:favorites-changed', () => {
+      renderFavorites();
+      renderDashboard();
+    });
 
     async function initializeAccount() {
       try {
@@ -537,6 +744,7 @@ const exercises = exercisesJson.map(({ slug, name }) => ({ slug, name }));
       }
     }
 
+    renderDashboard();
     void initializeAccount();
   </script>
 </Layout>
