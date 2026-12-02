@@ -68,3 +68,21 @@ export const WORK_PERCENTS = [
 export function roundLoad(kg: number, step = 0.5): number {
   return Math.round(kg / step) * step;
 }
+
+/** Répartition indicative : protéines déjà calculées, lipides à ~27 % des calories, glucides pour le reste. */
+export function computeMacros(calories: number, protein: number) {
+  const fat = Math.round((calories * 0.27) / 9);
+  const carbs = Math.max(0, Math.round((calories - protein * 4 - fat * 9) / 4));
+  return { protein, fat, carbs };
+}
+
+export type BmiCategory = 'maigreur' | 'normal' | 'surpoids' | 'obesite';
+
+/** Indice de masse corporelle (poids / taille²) et catégorie OMS. */
+export function computeBmi(weightKg: number, heightCm: number): { bmi: number; category: BmiCategory } | null {
+  if (!(weightKg > 0) || !(heightCm > 0)) return null;
+  const m = heightCm / 100;
+  const bmi = Math.round((weightKg / (m * m)) * 10) / 10;
+  const category: BmiCategory = bmi < 18.5 ? 'maigreur' : bmi < 25 ? 'normal' : bmi < 30 ? 'surpoids' : 'obesite';
+  return { bmi, category };
+}

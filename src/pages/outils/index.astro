@@ -63,6 +63,7 @@ import { WORK_PERCENTS } from '../../lib/tools';
         <p class="rounded-xl bg-accent-soft p-4 m-0"><span class="block text-sm text-muted">Protéines conseillées</span><strong id="n-prot" class="text-3xl"></strong> <span>g / jour</span></p>
       </div>
       <p id="n-explain" class="mt-3 text-muted"></p>
+      <p id="n-macros" class="mt-1 text-muted"></p>
     </div>
     <p class="text-sm text-muted mt-4 mb-0">Valeurs indicatives : en cas de maladie ou de régime particulier, demandez l'avis d'un professionnel de santé.</p>
   </section>
@@ -138,12 +139,12 @@ import { WORK_PERCENTS } from '../../lib/tools';
   </section>
 
   <section class="mt-8 card" aria-labelledby="t-next">
-    <h2 id="t-next">Bientôt : recettes simples et riches en protéines</h2>
-    <p class="text-muted mb-0">Une rubrique recettes est en préparation. En attendant, <a class="link" href="/seance/">créez votre séance du jour</a>.</p>
+    <h2 id="t-next">Recettes simples et riches en protéines</h2>
+    <p class="text-muted mb-0">Des idées de repas avec calories et protéines par portion : <a class="link" href="/recettes/">voir les recettes</a>.</p>
   </section>
 
   <script>
-    import { computeNutrition, estimate1RM, estimateBodyFat, roundLoad } from '../../lib/tools';
+    import { computeBmi, computeMacros, computeNutrition, estimate1RM, estimateBodyFat, roundLoad } from '../../lib/tools';
     import { trackAnalytics } from '../../lib/analytics';
     import type { Activity, NutritionGoal, Sex } from '../../lib/tools';
 
@@ -166,6 +167,10 @@ import { WORK_PERCENTS } from '../../lib/tools';
       show('n-kcal', fmt(r.calories));
       show('n-prot', fmt(r.protein));
       show('n-explain', `Pour maintenir votre poids, comptez environ ${fmt(r.maintenance)} kcal par jour. Vos protéines sont calculées à ${String(r.proteinPerKg).replace('.', ',')} g par kilo de poids de corps : répartissez-les sur 3 ou 4 repas.`);
+      const m = computeMacros(r.calories, r.protein);
+      const bmi = computeBmi(weight, height);
+      const bmiLabel = { maigreur: 'maigreur', normal: 'corpulence normale', surpoids: 'surpoids', obesite: 'obésité' };
+      show('n-macros', `Répartition indicative : ${fmt(m.protein)} g de protéines, ${fmt(m.fat)} g de lipides et ${fmt(m.carbs)} g de glucides.${bmi ? ` IMC : ${fmt(bmi.bmi)} (${bmiLabel[bmi.category]}) ; peu fiable si vous êtes très musclé.` : ''}`);
       out.hidden = false;
       trackAnalytics('calculator_used', ['nutrition']);
     });

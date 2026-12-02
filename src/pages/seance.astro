@@ -125,7 +125,7 @@ const durations = [
     import { bodyMapSvg } from '../lib/bodymap';
     import { initMotion } from '../lib/motion-client';
     import { icon } from '../lib/icons';
-    import { KEY_HISTORY, isEntry, mergeEntries } from '../lib/history';
+    import { KEY_HISTORY, isEntry, mergeEntries, findNewRecords } from '../lib/history';
     import type { HistoryEntry, SetDetail } from '../lib/history';
     import { muscleHue, tintStyle } from '../lib/ui';
     import { trackAnalytics } from '../lib/analytics';
@@ -714,14 +714,22 @@ const durations = [
         }),
       };
       const saved = (load<HistoryEntry[]>(KEY_HISTORY) ?? []).filter(isEntry);
+      const records = findNewRecords(saved, entry);
       // Une même séance terminée deux fois remplace l'enregistrement précédent.
       if (!store(KEY_HISTORY, mergeEntries(saved, [entry]))) { say("Impossible d'enregistrer : le stockage du navigateur est indisponible."); return; }
       try { await navigator.storage?.persist?.(); } catch { /* facultatif */ }
       trackAnalytics('session_completed', entry.items.map((item) => item.exerciseId));
       stopRest();
       say('');
-      $('msg').innerHTML = 'Séance ajoutée à votre historique. <a href="/historique/">Voir mon historique</a>';
-      toast('Bravo, séance enregistrée !');
+      const recordText = records.length
+        ? ` Nouveau record : ${records.map((r) => `${r.name} (${r.weight} kg)`).join(', ')}.`
+        : '';
+      $('msg').textContent = `Séance ajoutée à votre historique.${recordText} `;
+      const link = document.createElement('a');
+      link.href = '/historique/';
+      link.textContent = 'Voir mon historique';
+      $('msg').append(link);
+      toast(records.length ? `🏆 Nouveau record : ${records[0]!.name}` : 'Bravo, séance enregistrée !');
     });
 
     function renderSaved() {

@@ -8,7 +8,11 @@ import { collectRss } from './rss.mjs';
 const NEWS_PATH = fileURLToPath(new URL('../../data/news.json', import.meta.url));
 const MAX_ITEMS = 30;
 
+const FR_KEYWORDS = /muscul|muscle|musculaire|sport|activité physique|exercice|entraînement|protéine|créatine|sédentarité|fitness|force|récupération|course à pied|marche/i;
+
 const RSS_FEEDS = [
+  { url: 'https://www.sciencesetavenir.fr/sante/rss.xml', source: 'Sciences et Avenir — Santé', keywords: FR_KEYWORDS },
+  { url: 'https://www.futura-sciences.com/rss/sante/actualites.xml', source: 'Futura Santé', keywords: FR_KEYWORDS },
   { url: 'https://www.sciencedaily.com/rss/health_medicine/fitness.xml', source: 'ScienceDaily — Forme physique' },
   { url: 'https://www.sciencedaily.com/rss/health_medicine/sports_medicine.xml', source: 'ScienceDaily — Médecine du sport' },
   { url: 'https://www.sciencedaily.com/rss/health_medicine/nutrition.xml', source: 'ScienceDaily — Nutrition' },

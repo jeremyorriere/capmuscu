@@ -1,5 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { estimateBodyFat } from '../src/lib/tools';
+import { computeBmi, computeMacros, estimateBodyFat } from '../src/lib/tools';
+
+describe('computeMacros / computeBmi', () => {
+  it('répartit les macros en conservant les calories', () => {
+    const m = computeMacros(2400, 140);
+    expect(m.fat).toBe(72);
+    expect(m.carbs).toBe(Math.round((2400 - 140 * 4 - 72 * 9) / 4));
+  });
+  it('classe l\'IMC', () => {
+    expect(computeBmi(70, 175)).toEqual({ bmi: 22.9, category: 'normal' });
+    expect(computeBmi(95, 175)?.category).toBe('obesite');
+    expect(computeBmi(0, 175)).toBeNull();
+  });
+});
 
 describe('estimateBodyFat', () => {
   it('donne une valeur plausible pour un homme', () => {

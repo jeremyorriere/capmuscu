@@ -155,3 +155,41 @@ export function needsExportReminder(entries: HistoryEntry[], lastExport: string 
   const since = lastExport ? entries.filter((e) => Date.parse(e.date) > Date.parse(lastExport)).length : entries.length;
   return since >= EXPORT_REMINDER_EVERY;
 }
+
+export interface PersonalRecord {
+  exerciseId: string;
+  name: string;
+  weight: number;
+  reps?: number;
+}
+
+/** Meilleure charge d'un exercice dans une séance (séries détaillées, sinon charge globale). */
+function bestLoad(item: HistoryItem): { weight: number; reps?: number } | null {
+  const sets = (item.setDetails ?? []).slice(0, item.setsDone).filter((s) => s.weight !== undefined && s.weight > 0);
+  if (sets.length > 0) {
+    const best = sets.reduce((a, s) => (s.weight! > a.weight! ? s : a));
+    return { weight: best.weight!, ...(best.reps !== undefined ? { reps: best.reps } : {}) };
+  }
+  return item.weight !== undefined && item.weight > 0 ? { weight: item.weight } : null;
+}
+
+/** Records battus par une séance : charge strictement supérieure à tout l'historique antérieur (hors première fois). */
+export function findNewRecords(previous: HistoryEntry[], session: HistoryEntry): PersonalRecord[] {
+  const best = new Map<string, number>();
+  for (const e of previous) {
+    if (e.id === session.id) continue;
+    for (const it of e.items) {
+      const b = bestLoad(it);
+      if (b && b.weight > (best.get(it.exerciseId) ?? 0)) best.set(it.exerciseId, b.weight);
+    }
+  }
+  const records: PersonalRecord[] = [];
+  for (const it of session.items) {
+    const b = bestLoad(it);
+    const before = best.get(it.exerciseId);
+    if (b && before !== undefined && b.weight > before) {
+      records.push({ exerciseId: it.exerciseId, name: it.name, weight: b.weight, ...(b.reps !== undefined ? { reps: b.reps } : {}) });
+    }
+  }
+  return records;
+}

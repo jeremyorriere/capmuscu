@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { exercises, muscles, muscleByName } from '../../lib/data';
+
+import { EQUIPMENT_KINDS as KINDS } from '../../data/equipment-kinds';
+
+export function getStaticPaths() {
+  return KINDS.map((k) => ({ params: { kind: k.slug }, props: { k } }));
+}
+const { k } = Astro.props;
+const kinds = KINDS;
+const items = exercises.filter((e) => e.equipment === k.equipment && !e.category);
+const groups = muscles
+  .map((m) => ({ m, list: items.filter((e) => muscleByName(e.primaryMuscle)?.slug === m.slug).sort((a, b) => a.name.localeCompare(b.name, 'fr')) }))
+  .filter((g) => g.list.length > 0);
+---
+<Layout
+  title={`${items.length} exercices de musculation ${k.label}`}
+  description={`${items.length} exercices de musculation ${k.label}, classés par muscle, avec explications pas à pas et conseils de sécurité. Gratuit et sans inscription.`}
+>
+  <Breadcrumb items={[{ name: 'Exercices', href: '/exercices/' }, { name: 'Selon mon matériel', href: '/materiel/' }, { name: k.equipment }]} />
+  <h1>Exercices de musculation {k.label}</h1>
+  <p class="mt-3 max-w-3xl text-muted">{k.intro} {items.length} exercices, classés par muscle.</p>
+
+  <nav aria-label="Autres matériels" class="mt-4">
+    <ul class="flex flex-wrap gap-2 list-none p-0">
+      {kinds.filter((o) => o.slug !== k.slug).map((o) => <li><a class="btn" href={`/materiel/${o.slug}/`}>{o.equipment}</a></li>)}
+    </ul>
+  </nav>
+
+  {groups.map((g) => (
+    <section class="mt-8" aria-labelledby={`g-${g.m.slug}`}>
+      <h2 id={`g-${g.m.slug}`} class="text-xl"><a href={`/muscles/${g.m.slug}/`}>{g.m.name}</a> <span class="text-muted text-base">({g.list.length})</span></h2>
+      <ul class="mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3 list-none p-0">
+        {g.list.map((e) => <li><a class="min-h-11 flex items-center" href={`/exercices/${e.slug}/`}>{e.name}</a></li>)}
+      </ul>
+    </section>
+  ))}
+</Layout>

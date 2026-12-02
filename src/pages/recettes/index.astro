@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { recipes } from '../../data/recipes';
+
+const moments = ['Petit-déjeuner', 'Déjeuner / dîner', 'Collation'] as const;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: recipes.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://capmuscu.fr/recettes/${r.slug}/` })),
+};
+---
+<Layout
+  title="Recettes riches en protéines pour la musculation"
+  description="Recettes simples, rapides et riches en protéines pour prendre du muscle ou rester en forme : petit-déjeuner, repas et collations avec calories et protéines par portion."
+  jsonLd={[ld]}
+>
+  <Breadcrumb items={[{ name: 'Recettes' }]} />
+  <h1>Recettes riches en protéines</h1>
+  <p class="mt-3 max-w-3xl text-muted">Des recettes simples, avec des ingrédients courants, et les calories et protéines par portion. Pour connaître vos besoins, utilisez <a class="link" href="/outils/#calories-proteines">le calculateur</a>.</p>
+
+  {moments.map((moment) => (
+    <section class="mt-8" aria-labelledby={`m-${moment}`}>
+      <h2 id={`m-${moment}`}>{moment}</h2>
+      <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 list-none p-0">
+        {recipes.filter((r) => r.moment === moment).map((r) => (
+          <li>
+            <a href={`/recettes/${r.slug}/`} class="card no-underline text-ink hover:border-primary block h-full">
+              <h3 class="m-0 text-lg">{r.name}</h3>
+              <p class="mt-2 mb-0 text-muted">{r.protein} g de protéines · {r.kcal} kcal · {r.minutes} min</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Layout>

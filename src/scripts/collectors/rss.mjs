@@ -15,17 +15,19 @@ const tag = (block, name) => {
   return m ? decode(m[1]) : '';
 };
 
-export async function collectRss({ url, source }, limit = 5) {
+export async function collectRss({ url, source, keywords }, limit = 5) {
   const res = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'CapMuscu-collector/1.0' } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const xml = await res.text();
   const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) ?? [];
   const items = [];
-  for (const block of blocks.slice(0, limit)) {
+  for (const block of blocks) {
+    if (items.length >= limit) break;
     const title = tag(block, 'title');
     const link = tag(block, 'link');
     if (!title || !/^https?:\/\//.test(link)) continue;
     const description = tag(block, 'description');
+    if (keywords && !keywords.test(`${title} ${description}`)) continue;
     const date = new Date(tag(block, 'pubDate'));
     items.push({
       id: `rss-${Buffer.from(link).toString('base64url').slice(-16)}`,
