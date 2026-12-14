@@ -62,5 +62,6 @@ export interface Recipe {
 }
 
 export type Goal = 'sante' | 'muscle' | 'force';
+export type TrainingLevel = 'debutant' | 'intermediaire';
 export type EquipmentMode = 'salle' | 'maison' | 'halteres' | 'corps';
 export type Duration = 30 | 45 | 60;

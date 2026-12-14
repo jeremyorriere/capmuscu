@@ -23,6 +23,18 @@ describe('générateur de séance', () => {
     expect(prescribe(exercise, 'muscle', 45).reps).toBe('30 à 45 secondes');
   });
 
+  it('évite les exercices avancés pour les séances de niveau débutant', () => {
+    for (const mode of modes) {
+      const params: SessionParams = { goal: 'muscle', level: 'debutant', zones: [], equipment: mode, duration: 45 };
+      const names = targetMuscles(zones, []).map((s) => muscleBySlug(s)?.name ?? s);
+      const items = generateSession(exercises, names, params, createRng(42));
+      expect(items.length).toBeGreaterThanOrEqual(4);
+      for (const item of items) {
+        expect(exercises.find((exercise) => exercise.id === item.exerciseId)?.difficulty).not.toBe('Avancé');
+      }
+    }
+  });
+
   for (const mode of modes) {
     for (const zone of [[], ...zones.map((z) => [z.slug])]) {
       it(`${mode} / ${zone.join('+') || 'complet'} : 4 à 6 exercices compatibles`, () => {

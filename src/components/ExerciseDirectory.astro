@@ -25,7 +25,14 @@ const searchData = JSON.stringify(searchable).replace(/</g, '\\u003c');
 const zoneData = JSON.stringify(zoneList).replace(/</g, '\\u003c');
 ---
 <Breadcrumb items={[{ name: 'Exercices' }]} />
-<h1>Encyclopédie des exercices</h1>
+<h1>{currentPage === 1 ? 'Exercices de musculation : trouvez le bon mouvement' : `Exercices de musculation — page ${currentPage}`}</h1>
+{currentPage === 1 && (
+  <p class="mt-3 mb-0 max-w-3xl text-muted">
+    Trouvez un exercice de musculation adapté à votre niveau et à votre matériel. Chaque fiche présente les muscles travaillés,
+    les étapes d’exécution, les erreurs fréquentes et des conseils de sécurité. Filtrez les mouvements par muscle, équipement ou difficulté,
+    ou <a class="link" href="/materiel/">parcourez les exercices selon le matériel disponible</a>.
+  </p>
+)}
 <p class="mt-3"><a class="btn" href="/materiel/">Trouver un exercice selon mon matériel</a></p>
 
 <form class="card mt-6 grid gap-4 md:grid-cols-4" role="search" aria-label="Rechercher un exercice" onsubmit="return false">

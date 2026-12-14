@@ -1,5 +1,5 @@
 import type { HistoryEntry } from './history';
-import type { Duration, EquipmentMode, Goal } from './types';
+import type { Duration, EquipmentMode, Goal, TrainingLevel } from './types';
 
 export const KEY_TRAINING_PLAN = 'capmuscu-programme-actif';
 export const KEY_WEEKLY_GOAL = 'capmuscu-objectif-hebdomadaire';
@@ -17,6 +17,7 @@ export const WEEKDAYS = [
 export interface TrainingPlan {
   id: string;
   goal: Goal;
+  level?: TrainingLevel;
   equipment: Exclude<EquipmentMode, 'halteres'>;
   duration: Duration;
   weeks: 4 | 8;
@@ -55,9 +56,10 @@ export function isTrainingPlan(value: unknown): value is TrainingPlan {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const plan = value as Partial<TrainingPlan>;
   const keys = Object.keys(value);
-  return keys.every((key) => ['id', 'goal', 'equipment', 'duration', 'weeks', 'weekdays', 'startDate', 'createdAt'].includes(key))
+  return keys.every((key) => ['id', 'goal', 'level', 'equipment', 'duration', 'weeks', 'weekdays', 'startDate', 'createdAt'].includes(key))
     && typeof plan.id === 'string' && plan.id.length > 0 && plan.id.length <= 100
     && ['sante', 'muscle', 'force'].includes(String(plan.goal))
+    && (plan.level === undefined || ['debutant', 'intermediaire'].includes(String(plan.level)))
     && ['salle', 'maison', 'corps'].includes(String(plan.equipment))
     && [30, 45, 60].includes(Number(plan.duration))
     && [4, 8].includes(Number(plan.weeks))

@@ -86,10 +86,15 @@ const nav: { href: string; label: string; short: string; icon: IconName; match: 
             ))}
           </ul>
         </nav>
-        <button type="button" id="theme-toggle" class="btn shrink-0 whitespace-nowrap" aria-pressed="false">
-          <span aria-hidden="true">🌙</span>
-          <span id="theme-label" class="sr-only">Mode sombre</span>
-        </button>
+        <div class="flex shrink-0 items-center gap-2">
+          <button type="button" id="text-size-toggle" class="btn shrink-0 whitespace-nowrap" aria-label="Taille du texte normale. Agrandir le texte." aria-pressed="false">
+            <span aria-hidden="true">Aa</span>
+          </button>
+          <button type="button" id="theme-toggle" class="btn shrink-0 whitespace-nowrap" aria-pressed="false">
+            <span aria-hidden="true">🌙</span>
+            <span id="theme-label" class="sr-only">Mode sombre</span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -179,6 +184,7 @@ const nav: { href: string; label: string; short: string; icon: IconName; match: 
       const root = document.documentElement;
       const btn = document.getElementById('theme-toggle');
       const label = document.getElementById('theme-label');
+      const textSizeToggle = document.getElementById('text-size-toggle');
       const sync = () => {
         const dark = root.classList.contains('dark');
         btn?.setAttribute('aria-pressed', String(dark));
@@ -194,13 +200,16 @@ const nav: { href: string; label: string; short: string; icon: IconName; match: 
       });
 
       const textSizeButtons = [...document.querySelectorAll<HTMLButtonElement>('.text-size-button')];
+      const textSizes = ['normal', 'large', 'larger'] as const;
+      type TextSize = typeof textSizes[number];
       const syncTextSize = () => {
-        const size = root.dataset.textSize ?? 'normal';
+        const size = textSizes.find((candidate) => candidate === root.dataset.textSize) ?? 'normal';
         textSizeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.textSize === size)));
+        textSizeToggle?.setAttribute('aria-pressed', String(size !== 'normal'));
+        const action = size === 'larger' ? 'Revenir à la taille normale' : 'Agrandir le texte';
+        textSizeToggle?.setAttribute('aria-label', `Taille du texte ${size === 'normal' ? 'normale' : size === 'large' ? 'agrandie' : 'très agrandie'}. ${action}.`);
       };
-      syncTextSize();
-      textSizeButtons.forEach((button) => button.addEventListener('click', () => {
-        const size = button.dataset.textSize ?? 'normal';
+      const setTextSize = (size: TextSize) => {
         if (size === 'normal') delete root.dataset.textSize;
         else root.dataset.textSize = size;
         try {
@@ -208,6 +217,15 @@ const nav: { href: string; label: string; short: string; icon: IconName; match: 
           else localStorage.setItem('capmuscu-text-size', size);
         } catch {}
         syncTextSize();
+      };
+      syncTextSize();
+      textSizeToggle?.addEventListener('click', () => {
+        const current = textSizes.find((candidate) => candidate === root.dataset.textSize) ?? 'normal';
+        setTextSize(textSizes[(textSizes.indexOf(current) + 1) % textSizes.length]!);
+      });
+      textSizeButtons.forEach((button) => button.addEventListener('click', () => {
+        const size = textSizes.find((candidate) => candidate === button.dataset.textSize);
+        if (size) setTextSize(size);
       }));
     </script>
   </body>

@@ -23,6 +23,9 @@ function entry(id: string, date: Date): HistoryEntry {
 describe('programmes et calendrier', () => {
   it('valide uniquement les plans avec une date de début lundi et 2 à 4 jours', () => {
     expect(isTrainingPlan(plan)).toBe(true);
+    expect(isTrainingPlan({ ...plan, level: 'debutant' })).toBe(true);
+    expect(isTrainingPlan({ ...plan, level: 'intermediaire' })).toBe(true);
+    expect(isTrainingPlan({ ...plan, level: 'expert' })).toBe(false);
     expect(isTrainingPlan({ ...plan, startDate: '2026-02-03' })).toBe(false);
     expect(isTrainingPlan({ ...plan, weekdays: [2] })).toBe(false);
     expect(isTrainingPlan({ ...plan, weeks: 6 })).toBe(false);

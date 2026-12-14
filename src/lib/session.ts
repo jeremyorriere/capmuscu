@@ -1,8 +1,9 @@
 import { isJointFriendly, type Joint } from './joints';
-import type { Duration, EquipmentMode, Exercise, Goal, Zone } from './types';
+import type { Duration, EquipmentMode, Exercise, Goal, TrainingLevel, Zone } from './types';
 
 export interface SessionParams {
   goal: Goal;
+  level?: TrainingLevel;
   joints?: Joint[]; // articulations sensibles à ménager
   zones: string[]; // slugs de zones, ou [] pour une séance complète
   equipment: EquipmentMode;
@@ -82,7 +83,7 @@ export function prescribe(exercise: Exercise, goal: Goal, duration: Duration): S
 function pool(all: Exercise[], params: SessionParams): Exercise[] {
   const allowed = allowedEquipment(params.equipment);
   const byEquip = all.filter((e) => !e.category && allowed.includes(e.equipment) && isJointFriendly(e, params.joints));
-  if (params.goal === 'sante') {
+  if (params.goal === 'sante' || params.level === 'debutant') {
     const gentle = byEquip.filter((e) => e.difficulty !== 'Avancé');
     return gentle.length > 0 ? gentle : byEquip;
   }
