@@ -10,6 +10,12 @@ export function getStaticPaths() {
 }
 const { k } = Astro.props;
 const kinds = KINDS;
+const sessionMode = k.slug === 'salle-de-sport' ? 'salle' : k.slug === 'poids-du-corps' ? 'corps' : 'maison';
+const sessionAction = sessionMode === 'salle'
+  ? 'Créer une séance en salle'
+  : sessionMode === 'corps'
+    ? 'Créer une séance au poids du corps'
+    : 'Créer une séance maison';
 const items = exercises.filter((e) => e.equipment === k.equipment && !e.category);
 const groups = muscles
   .map((m) => ({ m, list: items.filter((e) => muscleByName(e.primaryMuscle)?.slug === m.slug).sort((a, b) => a.name.localeCompare(b.name, 'fr')) }))
@@ -22,6 +28,17 @@ const groups = muscles
   <Breadcrumb items={[{ name: 'Exercices', href: '/exercices/' }, { name: 'Selon mon matériel', href: '/materiel/' }, { name: k.equipment }]} />
   <h1>Exercices de musculation {k.label}</h1>
   <p class="mt-3 max-w-3xl text-muted">{k.intro} {items.length} exercices, classés par muscle.</p>
+  <section class="card mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" aria-label="Créer une séance">
+    <div>
+      <h2 class="m-0 text-lg">Prêt à vous entraîner ?</h2>
+      <p class="mt-1 mb-0 text-sm text-muted">
+        {sessionMode === 'maison'
+          ? 'Le mode maison peut aussi proposer des haltères, kettlebell, élastiques ou accessoires.'
+          : 'Une séance complète sera générée tout de suite.'}
+      </p>
+    </div>
+    <a class="btn btn-primary shrink-0" href={`/seance/?auto=1&equipment=${sessionMode}`}>{sessionAction}</a>
+  </section>
 
   <nav aria-label="Autres matériels" class="mt-4">
     <ul class="flex flex-wrap gap-2 list-none p-0">
